@@ -1,10 +1,11 @@
+#include "quantum_keycodes.h"
 #include QMK_KEYBOARD_H
 
 enum layer {
-   NORMAL
+    NORMAL,
 };
 
-const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
+const uint16_t PROGMEM keymaps[DYNAMIC_KEYMAP_LAYER_COUNT][MATRIX_ROWS][MATRIX_COLS] = {
     [NORMAL] = LAYOUT(
         KC_LBRC,    KC_A,       KC_Z,       KC_Q,       KC_DEL,     KC_1,
         KC_B,       KC_S,       KC_X,       KC_W,       KC_ESC,     KC_2,
@@ -18,6 +19,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_END,     KC_L,       KC_DOT,     KC_O,       KC_N,       KC_7,
         KC_BSLS,    KC_SCLN,    KC_SLSH,    KC_P,       KC_RBRC,    KC_8
     ),
+    
 };
 
 void keyboard_post_init_user(void) {
